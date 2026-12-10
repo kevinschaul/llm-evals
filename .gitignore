@@ -23,3 +23,5 @@ eval_cache.db
 # Keep .eval files for re-scoring without API calls
 # Only ignore the Inspect cache directory
 .inspect/
+
+src/evals/street-closures/tiles/

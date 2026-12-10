@@ -1,0 +1,26 @@
+{
+  "extends": "code",
+  "runtimeExecPolicy": "argv",
+  "network": {
+    "allowLocalOutbound": true,
+    "allowLocalOutboundPorts": [1112],
+    "allowedDomains": [
+      "chatgpt.com",
+      "nominatim.openstreetmap.org",
+      "overpass-api.de",
+      "overpass.kumi.systems",
+      "overpass.private.coffee",
+      "overpass.osm.ch",
+      "overpass.osm.jp",
+      "*.overpass-api.de",
+      "api.openstreetmap.org"
+    ],
+    "deniedDomains": [
+      "github.com",
+      "*.github.com",
+      "*.githubusercontent.com",
+      "kschaul.com",
+      "*.kschaul.com"
+    ]
+  }
+}
