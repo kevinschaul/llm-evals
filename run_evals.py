@@ -28,18 +28,6 @@ ACTIVE_MODELS = {
         "extra_args": [],
         "solver": "claude_code",
     },
-    "anthropic/claude-opus-5": {
-        "extra_args": [],
-        "solver": "claude_code",
-    },
-    "anthropic/claude-haiku-4-5": {
-        "extra_args": [],
-        "solver": "claude_code",
-    },
-    "openai/gpt-5.6-luna": {
-        "extra_args": [],
-        "solver": "codex",
-    },
     "openai/gpt-6-astra": {
         "extra_args": [],
         "solver": "codex",
@@ -52,11 +40,15 @@ ACTIVE_MODELS = {
     #     "extra_args": ["-M", "provider={'order':['grok']}"],
     #     "solver": "pi",
     # },
-    "openrouter/qwen/qwen3.8-27b": {
-        "extra_args": ["-M", "provider={'order':['venice/fp8']}"],
+    "openrouter/deepseek/deepseek-v4-pro": {
+        "extra_args": [],
         "solver": "pi",
     },
-    "openrouter/qwen/qwen3.6-35b-a3b": {
+    "openrouter/deepseek/deepseek-v4-flash": {
+        "extra_args": [],
+        "solver": "pi",
+    },
+    "openrouter/qwen/qwen3.8-27b": {
         "extra_args": ["-M", "provider={'order':['venice/fp8']}"],
         "solver": "pi",
     },

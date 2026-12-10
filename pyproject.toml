@@ -12,6 +12,8 @@ dependencies = [
     "pytest>=7.0.0",
     "inspect-swe>=0.2.20",
     "pyyaml>=6.0.0",
+    "pillow>=12.3.0",
+    "shapely>=2.1.2",
 ]
 
 [dependency-groups]
@@ -27,7 +29,7 @@ venv = ".venv"
 extraPaths = ["."]
 
 [tool.pytest.ini_options]
-pythonpath = ["."]
+pythonpath = [".", "src/evals/street-closures"]
 testpaths = ["tests"]
 
 [tool.uv.sources]

@@ -5,6 +5,7 @@ from __future__ import annotations
 import asyncio
 import json
 import os
+import re
 import shutil
 import socket
 import subprocess
@@ -14,6 +15,7 @@ import tempfile
 import time
 import urllib.request
 from pathlib import Path
+from urllib.parse import urlsplit, urlunsplit
 from typing import Optional
 
 from inspect_ai.log import transcript
@@ -33,9 +35,45 @@ FENCE_CONFIG = Path(__file__).parent / "fence.json"
 SITE_PORT = 8765
 
 
-def _fence(cmd: list[str]) -> list[str]:
-    """Wrap an agent command in the fence sandbox using the project's fence.json."""
-    return ["fence", "--settings", str(FENCE_CONFIG), "--", *cmd]
+def _fence(cmd: list[str], state: TaskState) -> list[str]:
+    """Wrap an agent command in the fence sandbox, using the eval's own fence
+    config if its setup stored one, else the project's fence.json. Hosts in
+    state.store["fence_extra_hosts"] (e.g. a local model server) are added to
+    the allowed domains in a per-run copy of the config."""
+    config = state.store.get("fence_config") or str(FENCE_CONFIG)
+    work_dir = state.store.get("work_dir")
+    run_dir = os.path.dirname(work_dir) if work_dir else None
+
+    extra_hosts = state.store.get("fence_extra_hosts")
+    if extra_hosts and run_dir:
+        settings = json.loads(Path(config).read_text())
+        network = settings.setdefault("network", {})
+        network["allowedDomains"] = [*network.get("allowedDomains", []), *extra_hosts]
+        config = os.path.join(run_dir, "fence-run.json")
+        Path(config).write_text(json.dumps(settings))
+
+    log_args = []
+    if run_dir:
+        log_path = os.path.join(run_dir, "fence.log")
+        state.store.set("fence_log", log_path)
+        log_args = ["-m", "--fence-log-file", log_path]
+    return ["fence", *log_args, "--settings", config, "--", *cmd]
+
+
+def _sandbox_reachable_url(url: str) -> tuple[str, str | None]:
+    """The sandbox can't resolve mDNS names like box.local, so swap a
+    non-loopback hostname for its IP. Returns the URL and the host the sandbox
+    must be allowed to reach (None for loopback)."""
+    parts = urlsplit(url)
+    host = parts.hostname or ""
+    if host in ("localhost", "127.0.0.1", "::1"):
+        return url, None
+    try:
+        host = socket.getaddrinfo(host, None, socket.AF_INET)[0][4][0]
+    except socket.gaierror:
+        pass
+    netloc = host + (f":{parts.port}" if parts.port else "")
+    return urlunsplit(parts._replace(netloc=netloc)), host
 
 
 async def _run(*cmd: str, cwd: Optional[str] = None) -> tuple[int, bytes, bytes]:
@@ -111,7 +149,9 @@ def clone_git_repo(url: str, commit: Optional[str] = None) -> Solver:
     return setup()
 
 
-def copy_fixture(src_dir: str | Path) -> Solver:
+def copy_fixture(
+    src_dir: str | Path, fence_config: str | Path | None = None
+) -> Solver:
     src_path = Path(src_dir)
 
     @solver
@@ -124,6 +164,8 @@ def copy_fixture(src_dir: str | Path) -> Solver:
                 shutil.copytree(src_path, work_dir)
                 await git_init_commit(work_dir)
             state.store.set("work_dir", work_dir)
+            if fence_config:
+                state.store.set("fence_config", str(fence_config))
             transcript().info({"work_dir": work_dir})
             return state
 
@@ -291,6 +333,26 @@ def cleanup_workdir():
     return cleanup
 
 
+_DENIED = re.compile(r"\[fence:http\][^\n]*✗\s+\S+\s+\d+\s+(\S+)")
+
+
+@scorer(metrics=[])
+def blocked_requests() -> Scorer:
+    """Lists the hosts the sandbox denied the agent, one per line as
+    `host xN`, so you can tell whether a URL that should be valid was blocked."""
+
+    async def score(state: TaskState, target: Target) -> Score:
+        log_path = state.store.get("fence_log")
+        counts: dict[str, int] = {}
+        if log_path and os.path.exists(log_path):
+            for host in _DENIED.findall(Path(log_path).read_text(errors="replace")):
+                counts[host] = counts.get(host, 0) + 1
+        lines = [f"{h} x{n}" for h, n in sorted(counts.items(), key=lambda kv: -kv[1])]
+        return Score(value="C", explanation="\n".join(lines), metadata={"blocked": counts})
+
+    return score
+
+
 @scorer(metrics=[])
 def git_diff() -> Scorer:
     async def score(state: TaskState, target: Target) -> Score:
@@ -357,7 +419,7 @@ def claude_code() -> Solver:
                 del env[key]
 
         await _run_agent_cli(
-            _fence(cmd),
+            _fence(cmd, state),
             env=env,
             cwd=work_dir,
             state=state,
@@ -389,9 +451,13 @@ def codex() -> Solver:
             cmd += ["-c", "model_provider=openrouter"]
         cmd.append(state.input_text)
 
+        env = os.environ.copy()
+        if os.environ.get("AGENTIC_USE_API_KEY") and env.get("OPENAI_API_KEY"):
+            env["CODEX_API_KEY"] = env["OPENAI_API_KEY"]
+
         await _run_agent_cli(
-            _fence(cmd),
-            env=os.environ.copy(),
+            _fence(cmd, state),
+            env=env,
             cwd=work_dir,
             state=state,
             parser=_parse_codex_event,
@@ -543,6 +609,9 @@ def pi(base_url: Optional[str] = None, provider: str = "llama-swap") -> Solver:
 
         effective_base_url = os.environ.get("PI_BASE_URL", base_url)
         if effective_base_url:
+            effective_base_url, local_host = _sandbox_reachable_url(effective_base_url)
+            if local_host:
+                state.store.set("fence_extra_hosts", [local_host])
             # model.name includes inspect-ai's service-routing prefix (e.g.
             # "llama-cpp/strata-qwen3.8-iq2xs"), which the backend itself
             # doesn't recognize as a model id. service_model_name() strips
@@ -607,7 +676,7 @@ def pi(base_url: Optional[str] = None, provider: str = "llama-swap") -> Solver:
 
         try:
             await _run_agent_cli(
-                _fence(cmd), env=env, cwd=work_dir, state=state, parser=_parse_pi_event
+                _fence(cmd, state), env=env, cwd=work_dir, state=state, parser=_parse_pi_event
             )
         finally:
             # Remove it now, before the git_diff scorer runs over work_dir --
