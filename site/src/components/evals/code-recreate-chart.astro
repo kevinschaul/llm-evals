@@ -1,0 +1,19 @@
+---
+import type { EvalResults } from "../../lib/types"
+import EvalShell from "../EvalShell.astro"
+import RecreateChartResults from "./RecreateChartResults"
+
+interface Props {
+  results: EvalResults
+  dataUrl: string
+  type: "tests" | "freeform" | "agentic"
+}
+
+const { results, dataUrl, type } = Astro.props
+---
+
+<EvalShell results={results} dataUrl={dataUrl} type={type}>
+  <Fragment slot="results">
+    <RecreateChartResults client:only="react" url={dataUrl} />
+  </Fragment>
+</EvalShell>

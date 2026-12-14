@@ -24,6 +24,7 @@ from inspect_ai.model import (
     ChatMessageTool,
     get_model,
 )
+from inspect_ai.util import span
 from inspect_ai.scorer import Score, Scorer, Target, scorer
 from inspect_ai.solver import Solver, TaskState, Generate, solver
 from inspect_ai.util import span
@@ -76,6 +77,26 @@ def _sandbox_reachable_url(url: str) -> tuple[str, str | None]:
     return urlunsplit(parts._replace(netloc=netloc)), host
 
 
+async def run_sandboxed(
+    state: TaskState, *cmd: str, timeout: float = 180
+) -> tuple[int, str]:
+    """Run a command in the work dir inside fence, e.g. to build the agent's
+    output from a scorer. Returns (returncode, combined output)."""
+    process = await asyncio.create_subprocess_exec(
+        *_fence(list(cmd), state),
+        cwd=state.store.get("work_dir"),
+        stdout=asyncio.subprocess.PIPE,
+        stderr=asyncio.subprocess.STDOUT,
+    )
+    try:
+        out, _ = await asyncio.wait_for(process.communicate(), timeout)
+    except asyncio.TimeoutError:
+        process.kill()
+        await process.wait()
+        return 124, f"timed out after {timeout}s"
+    return process.returncode or 0, out.decode(errors="replace")
+
+
 async def _run(*cmd: str, cwd: Optional[str] = None) -> tuple[int, bytes, bytes]:
     process = await asyncio.create_subprocess_exec(
         *cmd,
@@ -120,6 +141,12 @@ async def git_init_commit(work_dir: str) -> None:
             )
 
 
+async def _record_base(state: TaskState, work_dir: str) -> None:
+    rc, out, _ = await _run("git", "rev-parse", "HEAD", cwd=work_dir)
+    if rc == 0:
+        state.store.set("base_commit", out.decode().strip())
+
+
 def clone_git_repo(url: str, commit: Optional[str] = None) -> Solver:
     @solver
     def setup() -> Solver:
@@ -141,6 +168,7 @@ def clone_git_repo(url: str, commit: Optional[str] = None) -> Solver:
                             f"git checkout failed:\n{out.decode()}\n{err.decode()}"
                         )
             state.store.set("work_dir", repo_path)
+            await _record_base(state, repo_path)
             transcript().info({"work_dir": repo_path})
             return state
 
@@ -164,6 +192,7 @@ def copy_fixture(
                 shutil.copytree(src_path, work_dir)
                 await git_init_commit(work_dir)
             state.store.set("work_dir", work_dir)
+            await _record_base(state, work_dir)
             if fence_config:
                 state.store.set("fence_config", str(fence_config))
             transcript().info({"work_dir": work_dir})
@@ -258,6 +287,7 @@ async def _serve_site_dir(
                 await asyncio.sleep(0.05)
         transcript().info(f"Serving {site_path} at {url} (pid {proc.pid})")
     state.store.set("work_dir", work_dir)
+    await _record_base(state, work_dir)
     state.store.set("server_pid", proc.pid)
     state._input = state.input_text.replace("{url}", url)
     return state
@@ -361,7 +391,10 @@ def git_diff() -> Scorer:
             return Score(value="I", explanation="(work_dir missing at score time)")
 
         await _run("git", "add", "-N", ".", cwd=work_dir)
-        rc, out, err = await _run("git", "diff", cwd=work_dir)
+        base = state.store.get("base_commit")
+        rc, out, err = await _run(
+            "git", "diff", *([base] if base else []), cwd=work_dir
+        )
         if rc != 0:
             return Score(
                 value="I",
@@ -467,6 +500,33 @@ def codex() -> Solver:
     return solve
 
 
+def _llama_swap_input_modalities(base_url: str, model_id: str) -> list[str]:
+    root = base_url.rstrip("/").removesuffix("/v1")
+    try:
+        with urllib.request.urlopen(
+            f"{root}/upstream/{model_id}/v1/models", timeout=120
+        ) as resp:
+            data = json.load(resp)["data"]
+        modalities = data[0]["architecture"]["input_modalities"]
+        return [m for m in modalities if m in ("text", "image")] or ["text"]
+    except Exception:
+        return ["text"]
+
+
+def _openrouter_input_modalities(model_id: str) -> list[str]:
+    try:
+        with urllib.request.urlopen(
+            "https://openrouter.ai/api/v1/models", timeout=30
+        ) as resp:
+            for m in json.load(resp)["data"]:
+                if m["id"] == model_id:
+                    modalities = m["architecture"]["input_modalities"]
+                    return [x for x in modalities if x in ("text", "image")]
+    except Exception:
+        pass
+    return []
+
+
 async def _run_agent_cli(cmd, env, cwd, state, parser) -> None:
     process = await asyncio.create_subprocess_exec(
         *cmd,
@@ -491,29 +551,47 @@ async def _run_agent_cli(cmd, env, cwd, state, parser) -> None:
             transcript().info(decoded, source="stderr")
 
     async def read_stdout():
-        while True:
-            line = await process.stdout.readline()
-            if not line:
-                break
-            try:
-                event = json.loads(line.decode())
-                transcript().info(event)
-                if event.get("type") == "error":
+        turn_span = None
+        turns = 0
+        try:
+            while True:
+                line = await process.stdout.readline()
+                if not line:
+                    break
+                try:
+                    event = json.loads(line.decode())
+                except json.JSONDecodeError:
+                    transcript().info(line.decode().rstrip())
+                    continue
+                kind = event.get("type")
+                if kind == "turn_start":
+                    if turn_span is not None:
+                        await turn_span.__aexit__(None, None, None)
+                    turns += 1
+                    turn_span = span(f"turn {turns}")
+                    await turn_span.__aenter__()
+                    continue
+                if kind != "message_update":
+                    transcript().info(event)
+                if kind == "turn_end" and turn_span is not None:
+                    await turn_span.__aexit__(None, None, None)
+                    turn_span = None
+                if kind == "error":
                     message = event.get("message")
                     if message:
                         event_error_lines.append(str(message))
-                elif event.get("type") == "turn.failed":
-                    error = event.get("error", {})
-                    message = error.get("message")
+                elif kind == "turn.failed":
+                    message = event.get("error", {}).get("message")
                     if message:
                         event_error_lines.append(str(message))
-                elif event.get("type") == "result" and event.get("is_error"):
+                elif kind == "result" and event.get("is_error"):
                     message = event.get("result")
                     if message:
                         event_error_lines.append(str(message))
                 parser(event, state, lookup)
-            except json.JSONDecodeError:
-                transcript().info(line.decode().rstrip())
+        finally:
+            if turn_span is not None:
+                await turn_span.__aexit__(None, None, None)
 
     await asyncio.gather(read_stdout(), read_stderr())
     await process.wait()
@@ -608,6 +686,7 @@ def pi(base_url: Optional[str] = None, provider: str = "llama-swap") -> Solver:
         cfg_dir = None
 
         effective_base_url = os.environ.get("PI_BASE_URL", base_url)
+        host_base_url = effective_base_url
         if effective_base_url:
             effective_base_url, local_host = _sandbox_reachable_url(effective_base_url)
             if local_host:
@@ -618,6 +697,10 @@ def pi(base_url: Optional[str] = None, provider: str = "llama-swap") -> Solver:
             # that prefix down to what the API actually expects.
             service_model_name = getattr(model.api, "service_model_name", None)
             model_id = service_model_name() if service_model_name else model.name
+            input_modalities = await asyncio.to_thread(
+                _llama_swap_input_modalities, host_base_url, model_id
+            )
+            transcript().info({"input_modalities": input_modalities})
             cfg_dir = tempfile.mkdtemp(prefix="pi-cfg-", dir=work_dir)
             models_json = {
                 "providers": {
@@ -629,7 +712,7 @@ def pi(base_url: Optional[str] = None, provider: str = "llama-swap") -> Solver:
                             "supportsDeveloperRole": False,
                             "supportsReasoningEffort": False,
                         },
-                        "models": [{"id": model_id}],
+                        "models": [{"id": model_id, "input": input_modalities}],
                     }
                 }
             }
@@ -639,20 +722,18 @@ def pi(base_url: Optional[str] = None, provider: str = "llama-swap") -> Solver:
         else:
             model_arg = _pi_model_arg(model)
             routing = getattr(model, "model_args", {}).get("provider")
-            if type(model.api).__name__ == "OpenRouterAPI" and routing:
+            if type(model.api).__name__ == "OpenRouterAPI":
+                input_modalities = await asyncio.to_thread(
+                    _openrouter_input_modalities, model.name
+                )
+                transcript().info({"input_modalities": input_modalities})
+                entry = {"id": model.name}
+                if input_modalities:
+                    entry["input"] = input_modalities
+                if routing:
+                    entry["openRouterRouting"] = routing
                 cfg_dir = tempfile.mkdtemp(prefix="pi-cfg-", dir=work_dir)
-                models_json = {
-                    "providers": {
-                        "openrouter": {
-                            "models": [
-                                {
-                                    "id": model.name,
-                                    "openRouterRouting": routing,
-                                }
-                            ]
-                        }
-                    }
-                }
+                models_json = {"providers": {"openrouter": {"models": [entry]}}}
                 Path(cfg_dir, "models.json").write_text(json.dumps(models_json))
                 env["PI_CODING_AGENT_DIR"] = cfg_dir
 
