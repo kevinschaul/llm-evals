@@ -1,6 +1,6 @@
 {
  "eval": "political-fundraising-emails",
- "generated": "2026-10-15T12:04:43+00:00",
+ "generated": "2026-12-08T23:52:16+00:00",
  "tests": [
   {
    "id": "test-1",
@@ -36001,6 +36001,1617 @@
      "duration_ms": 93133.0,
      "input_tokens": 885,
      "output_tokens": 197,
+     "scores": {
+      "match": {
+       "value": "C",
+       "explanation": "Powered By People"
+      }
+     },
+     "diff": null,
+     "checks": []
+    }
+   ]
+  },
+  {
+   "provider_id": "qwen4-35b-iq4xs",
+   "model": "qwen4-35b-iq4xs",
+   "full_model": "openai-api/llama-cpp/qwen4-35b-iq4xs",
+   "solver": "",
+   "openrouter_provider": "",
+   "timestamp": "2026-12-08T23:49:54+00:00",
+   "pass_rate": 0.96,
+   "samples": [
+    {
+     "id": "test-1",
+     "output": "<think>The committee name: \"Rick Scott for Florida\".</think>Rick Scott for Florida",
+     "passed": true,
+     "duration_ms": 937.0,
+     "input_tokens": 505,
+     "output_tokens": 16,
+     "scores": {
+      "match": {
+       "value": "C",
+       "explanation": "Rick Scott for Florida"
+      }
+     },
+     "diff": null,
+     "checks": []
+    },
+    {
+     "id": "test-2",
+     "output": "<think>The disclaimer: \"Paid for by Rudy Giuliani Freedom Fund Legal Defense Trust Conservative Liberty Wire\" — the committee name would be \"Rudy Giuliani Freedom Fund Legal Defense Trust\"? Hmm, need to determine which is the committee. The disclaimer typically \"Paid for by [committee]\" followed by address and treasurer name. Here there's no address or treasurer. The question asks for committee name in disclaimer that begins with \"Paid for by\" but not including the address or treasurer name.\n\nSo answer: \"Rudy Giuliani Freedom Fund Legal Defense Trust\"? Or \"RudyGiuliani Freedom Fund Legal Defense Trust\"? I'd say \"Rudy Giuliani Freedom Fund Legal Defense Trust\".\n\nHmm, but conservative liberty wire is the sender. Probably committee = \"Rudy Giuliani Freedom Fund Legal Defense Trust\".</think>Rudy Giuliani Freedom Fund Legal Defense Trust",
+     "passed": true,
+     "duration_ms": 2687.0,
+     "input_tokens": 832,
+     "output_tokens": 168,
+     "scores": {
+      "match": {
+       "value": "C",
+       "explanation": "Rudy Giuliani Freedom Fund Legal Defense Trust"
+      }
+     },
+     "diff": null,
+     "checks": []
+    },
+    {
+     "id": "test-3",
+     "output": "<think>The disclaimer: \"Paid for by the Collective PAC; not authorized by any candidate or candidate's committee.\"\n\nCommittee name: \"the Collective PAC\" — should I include \"the\"? The instruction says name of the committee in the disclaimer that begins with Paid for by but does not include \"Paid for by\", address, treasurer. So output \"the Collective PAC\" or \"Collective PAC\". I'll say \"the Collective PAC\".\n\nProbably cleaner: \"The Collective PAC\". I'll answer \"the Collective PAC\".</think>the Collective PAC",
+     "passed": true,
+     "duration_ms": 2210.0,
+     "input_tokens": 1061,
+     "output_tokens": 110,
+     "scores": {
+      "match": {
+       "value": "C",
+       "explanation": "the Collective PAC"
+      }
+     },
+     "diff": null,
+     "checks": []
+    },
+    {
+     "id": "test-4",
+     "output": "<think>The disclaimer \"Paid for by Nella for Senate.\" — committee name is \"Nella for Senate\".\n\nWait, there's \"() Copyright...\" empty parentheses. Anyway answer: Nella for Senate.</think>Nella for Senate",
+     "passed": true,
+     "duration_ms": 1354.0,
+     "input_tokens": 767,
+     "output_tokens": 44,
+     "scores": {
+      "match": {
+       "value": "C",
+       "explanation": "Nella for Senate"
+      }
+     },
+     "diff": null,
+     "checks": []
+    },
+    {
+     "id": "test-5",
+     "output": "<think>The committee name is \"Friends of Mark Warner\".</think>Friends of Mark Warner",
+     "passed": true,
+     "duration_ms": 1699.0,
+     "input_tokens": 1599,
+     "output_tokens": 16,
+     "scores": {
+      "match": {
+       "value": "C",
+       "explanation": "Friends of Mark Warner"
+      }
+     },
+     "diff": null,
+     "checks": []
+    },
+    {
+     "id": "test-6",
+     "output": "<think>The committee name: \"Harris for President\"</think>Harris for President",
+     "passed": true,
+     "duration_ms": 906.0,
+     "input_tokens": 597,
+     "output_tokens": 16,
+     "scores": {
+      "match": {
+       "value": "C",
+       "explanation": "Harris for President"
+      }
+     },
+     "diff": null,
+     "checks": []
+    },
+    {
+     "id": "test-7",
+     "output": "<think>\"Blackburn Tennessee Victory Fund\"</think>Blackburn Tennessee Victory Fund",
+     "passed": true,
+     "duration_ms": 1223.0,
+     "input_tokens": 1310,
+     "output_tokens": 14,
+     "scores": {
+      "match": {
+       "value": "C",
+       "explanation": "Blackburn Tennessee Victory Fund"
+      }
+     },
+     "diff": null,
+     "checks": []
+    },
+    {
+     "id": "test-8",
+     "output": "<think>The committee is \"Lateefah for Congress\".</think>Lateefah for Congress",
+     "passed": true,
+     "duration_ms": 1426.0,
+     "input_tokens": 1440,
+     "output_tokens": 17,
+     "scores": {
+      "match": {
+       "value": "C",
+       "explanation": "Lateefah for Congress"
+      }
+     },
+     "diff": null,
+     "checks": []
+    },
+    {
+     "id": "test-9",
+     "output": "<think>The committee is \"NRCC\" — the National Republican Congressional Committee. The disclaimer says \"Paid for by the NRCC\". The name of the committee... The full name appears: National Republican Congressional Committee. Which to output? The question asks \"the name of the committee in the disclaimer that begins with Paid for by but does not include Paid for by\". So from \"Paid for by the NRCC\" → \"the NRCC\" → committee name \"NRCC\". Probably answer \"NRCC\". Hmm, but full name is National Republican Congressional Committee. I'd say \"NRCC\".</think>NRCC",
+     "passed": true,
+     "duration_ms": 2205.0,
+     "input_tokens": 920,
+     "output_tokens": 122,
+     "scores": {
+      "match": {
+       "value": "C",
+       "explanation": "NRCC"
+      }
+     },
+     "diff": null,
+     "checks": []
+    },
+    {
+     "id": "test-10",
+     "output": "<think>The committee name: TEAM SCALISE.</think>TEAM SCALISE",
+     "passed": true,
+     "duration_ms": 1204.0,
+     "input_tokens": 976,
+     "output_tokens": 15,
+     "scores": {
+      "match": {
+       "value": "C",
+       "explanation": "TEAM SCALISE"
+      }
+     },
+     "diff": null,
+     "checks": []
+    },
+    {
+     "id": "test-11",
+     "output": "<think>The committee is \"Judge Joe McGraw for Congress\".</think>Judge Joe McGraw for Congress",
+     "passed": true,
+     "duration_ms": 1860.0,
+     "input_tokens": 3055,
+     "output_tokens": 19,
+     "scores": {
+      "match": {
+       "value": "C",
+       "explanation": "Judge Joe McGraw for Congress"
+      }
+     },
+     "diff": null,
+     "checks": []
+    },
+    {
+     "id": "test-12",
+     "output": "<think>The committee in the disclaimer: \"Friends of Tina Kotek\"</think>Friends of Tina Kotek",
+     "passed": true,
+     "duration_ms": 1248.0,
+     "input_tokens": 1080,
+     "output_tokens": 20,
+     "scores": {
+      "match": {
+       "value": "C",
+       "explanation": "Friends of Tina Kotek"
+      }
+     },
+     "diff": null,
+     "checks": []
+    },
+    {
+     "id": "test-13",
+     "output": "<think>The disclaimer: \"Paid for by Pramila for Congress.\" Committee name: Pramila for Congress.</think>Pramila for Congress",
+     "passed": true,
+     "duration_ms": 1360.0,
+     "input_tokens": 1092,
+     "output_tokens": 27,
+     "scores": {
+      "match": {
+       "value": "C",
+       "explanation": "Pramila for Congress"
+      }
+     },
+     "diff": null,
+     "checks": []
+    },
+    {
+     "id": "test-14",
+     "output": "<think>The committee name is \"Magaziner for Congress\".</think>Magaziner for Congress",
+     "passed": true,
+     "duration_ms": 1399.0,
+     "input_tokens": 1722,
+     "output_tokens": 18,
+     "scores": {
+      "match": {
+       "value": "C",
+       "explanation": "Magaziner for Congress"
+      }
+     },
+     "diff": null,
+     "checks": []
+    },
+    {
+     "id": "test-15",
+     "output": "<think>The committee name is \"Sharice for Congress\".</think>SHARICE FOR CONGRESS",
+     "passed": true,
+     "duration_ms": 1211.0,
+     "input_tokens": 1017,
+     "output_tokens": 18,
+     "scores": {
+      "match": {
+       "value": "C",
+       "explanation": "SHARICE FOR CONGRESS"
+      }
+     },
+     "diff": null,
+     "checks": []
+    },
+    {
+     "id": "test-16",
+     "output": "<think>The disclaimer says \"Paid for by Friends of Jahana Hayes\". Return the committee name only.</think>Friends of Jahana Hayes",
+     "passed": true,
+     "duration_ms": 1422.0,
+     "input_tokens": 1341,
+     "output_tokens": 26,
+     "scores": {
+      "match": {
+       "value": "C",
+       "explanation": "Friends of Jahana Hayes"
+      }
+     },
+     "diff": null,
+     "checks": []
+    },
+    {
+     "id": "test-17",
+     "output": "<think>The disclaimer says \"Paid for by DavidPan for Congress 2024\". The committee name without \"Paid for by\" is \"DavidPan for Congress 2024\".\n\nReturn just that.</think>DavidPan for Congress 2024",
+     "passed": false,
+     "duration_ms": 1960.0,
+     "input_tokens": 1651,
+     "output_tokens": 54,
+     "scores": {
+      "match": {
+       "value": "I",
+       "explanation": "DavidPan for Congress 2024"
+      }
+     },
+     "diff": null,
+     "checks": []
+    },
+    {
+     "id": "test-18",
+     "output": "<think>The committee name is \"SHARICE FOR CONGRESS\" — but need to exclude \"Paid for by\", address, treasurer name.\n\nAnswer: SHARICE FOR CONGRESS</think>SHARICE FOR CONGRESS",
+     "passed": true,
+     "duration_ms": 1285.0,
+     "input_tokens": 824,
+     "output_tokens": 44,
+     "scores": {
+      "match": {
+       "value": "C",
+       "explanation": "SHARICE FOR CONGRESS"
+      }
+     },
+     "diff": null,
+     "checks": []
+    },
+    {
+     "id": "test-19",
+     "output": "<think>The disclaimer says \"Pol. Ad paid for by Theresa4Texas.\" So the committee name is Theresa4Texas.</think>Theresa4Texas",
+     "passed": true,
+     "duration_ms": 1330.0,
+     "input_tokens": 1000,
+     "output_tokens": 29,
+     "scores": {
+      "match": {
+       "value": "C",
+       "explanation": "Theresa4Texas"
+      }
+     },
+     "diff": null,
+     "checks": []
+    },
+    {
+     "id": "test-20",
+     "output": "<think>The disclaimer: \"Paid for by Lisa Blunt Rochester for Senate\" — the committee name is \"Lisa Blunt Rochester for Senate\".</think>Lisa Blunt Rochester for Senate",
+     "passed": true,
+     "duration_ms": 1702.0,
+     "input_tokens": 1590,
+     "output_tokens": 35,
+     "scores": {
+      "match": {
+       "value": "C",
+       "explanation": "Lisa Blunt Rochester for Senate"
+      }
+     },
+     "diff": null,
+     "checks": []
+    },
+    {
+     "id": "test-21",
+     "output": "<think>The committee name: \"Friends of Jeremy Shaffer\".</think>Friends of Jeremy Shaffer",
+     "passed": true,
+     "duration_ms": 1528.0,
+     "input_tokens": 1885,
+     "output_tokens": 18,
+     "scores": {
+      "match": {
+       "value": "C",
+       "explanation": "Friends of Jeremy Shaffer"
+      }
+     },
+     "diff": null,
+     "checks": []
+    },
+    {
+     "id": "test-22",
+     "output": "<think>The disclaimer: \"Paid for by DavidPan for Congress 2024\". The committee name without \"Paid for by\", address, or treasurer name: \"DavidPan for Congress 2024\".</think>DavidPan for Congress 2024",
+     "passed": false,
+     "duration_ms": 1585.0,
+     "input_tokens": 1648,
+     "output_tokens": 54,
+     "scores": {
+      "match": {
+       "value": "I",
+       "explanation": "DavidPan for Congress 2024"
+      }
+     },
+     "diff": null,
+     "checks": []
+    },
+    {
+     "id": "test-23",
+     "output": "<think>The committee name: \"Nancy Pelosi for Congress\"</think>Nancy Pelosi for Congress",
+     "passed": true,
+     "duration_ms": 1259.0,
+     "input_tokens": 1474,
+     "output_tokens": 18,
+     "scores": {
+      "match": {
+       "value": "C",
+       "explanation": "Nancy Pelosi for Congress"
+      }
+     },
+     "diff": null,
+     "checks": []
+    },
+    {
+     "id": "test-24",
+     "output": "<think>The disclaimer says \"Paid for by Blue Amp Action PAC\". So committee name is \"Blue Amp Action PAC\".</think>Blue Amp Action PAC",
+     "passed": true,
+     "duration_ms": 1739.0,
+     "input_tokens": 1808,
+     "output_tokens": 28,
+     "scores": {
+      "match": {
+       "value": "C",
+       "explanation": "Blue Amp Action PAC"
+      }
+     },
+     "diff": null,
+     "checks": []
+    },
+    {
+     "id": "test-25",
+     "output": "<think>The committee name: \"Hung Cao for Virginia\"</think>Hung Cao for Virginia",
+     "passed": true,
+     "duration_ms": 758.0,
+     "input_tokens": 412,
+     "output_tokens": 16,
+     "scores": {
+      "match": {
+       "value": "C",
+       "explanation": "Hung Cao for Virginia"
+      }
+     },
+     "diff": null,
+     "checks": []
+    },
+    {
+     "id": "test-26",
+     "output": "<think>The disclaimer says \"Paid for by TEAM SCALISE, a joint fundraising committee authorized by and to benefit SCALISE FOR CONGRESS and EYE OF THE TIGER PAC.\"\n\nReturn committee name only: TEAM SCALISE.</think>TEAM SCALISE",
+     "passed": true,
+     "duration_ms": 1113.0,
+     "input_tokens": 619,
+     "output_tokens": 54,
+     "scores": {
+      "match": {
+       "value": "C",
+       "explanation": "TEAM SCALISE"
+      }
+     },
+     "diff": null,
+     "checks": []
+    },
+    {
+     "id": "test-27",
+     "output": "<think>The committee name: \"NRCC\" — from \"Paid for by the NRCC\". The name is NRCC (National Republican Congressional Committee). The answer should be the name of the committee without \"Paid for by\", address, or treasurer name. The disclaimer: \"Paid for by the NRCC and not authorized by any candidate or candidate's committee. NRCC.org\". So the committee name is \"NRCC\".</think>NRCC",
+     "passed": true,
+     "duration_ms": 1925.0,
+     "input_tokens": 1096,
+     "output_tokens": 88,
+     "scores": {
+      "match": {
+       "value": "C",
+       "explanation": "NRCC"
+      }
+     },
+     "diff": null,
+     "checks": []
+    },
+    {
+     "id": "test-28",
+     "output": "<think>The disclaimer says \"Paid for by Harris forPresident.\" So committee name: Harris for President.</think>Harris for President",
+     "passed": false,
+     "duration_ms": 986.0,
+     "input_tokens": 734,
+     "output_tokens": 25,
+     "scores": {
+      "match": {
+       "value": "I",
+       "explanation": "Harris for President"
+      }
+     },
+     "diff": null,
+     "checks": []
+    },
+    {
+     "id": "test-29",
+     "output": "<think>The committee name in the disclaimer: \"Hung Cao for Virginia\".</think>Hung Cao for Virginia",
+     "passed": true,
+     "duration_ms": 715.0,
+     "input_tokens": 350,
+     "output_tokens": 19,
+     "scores": {
+      "match": {
+       "value": "C",
+       "explanation": "Hung Cao for Virginia"
+      }
+     },
+     "diff": null,
+     "checks": []
+    },
+    {
+     "id": "test-30",
+     "output": "<think>The disclaimer: \"Paid for by Donald J. Trump for President 2024, Inc.\" — answer: Donald J. Trump for President 2024, Inc.</think>Donald J. Trump for President 2024, Inc.",
+     "passed": true,
+     "duration_ms": 1458.0,
+     "input_tokens": 1217,
+     "output_tokens": 54,
+     "scores": {
+      "match": {
+       "value": "C",
+       "explanation": "Donald J. Trump for President 2024, Inc."
+      }
+     },
+     "diff": null,
+     "checks": []
+    },
+    {
+     "id": "test-31",
+     "output": "<think>The disclaimer says \"Paid for by Adam for Colorado.\" So the committee name is \"Adam for Colorado\".</think>Adam for Colorado",
+     "passed": true,
+     "duration_ms": 1754.0,
+     "input_tokens": 2166,
+     "output_tokens": 26,
+     "scores": {
+      "match": {
+       "value": "C",
+       "explanation": "Adam for Colorado"
+      }
+     },
+     "diff": null,
+     "checks": []
+    },
+    {
+     "id": "test-32",
+     "output": "<think>The disclaimer: \"Paid for by Trump National Committee JFC, Inc., a joint fundraising committee composed of and authorized by Donald J. Trump for President 2024, Inc. and the Republican National Committee.\"\n\nThe committee name without \"Paid for by\", without address or treasurer name. So answer: \"Trump National Committee JFC, Inc.\"\n\nHmm, but it also includes \"a joint fundraising committee composed of and authorized by Donald J. Trump for President 2024, Inc. and the Republican National Committee.\" Should I include that? Probably just the committee name.</think>Trump National Committee JFC, Inc.",
+     "passed": false,
+     "duration_ms": 2001.0,
+     "input_tokens": 825,
+     "output_tokens": 130,
+     "scores": {
+      "match": {
+       "value": "I",
+       "explanation": "Trump National Committee JFC, Inc."
+      }
+     },
+     "diff": null,
+     "checks": []
+    },
+    {
+     "id": "test-33",
+     "output": "<think>The committee name: \"UNITEDemocrats PAC\"</think>UNITEDemocrats PAC",
+     "passed": true,
+     "duration_ms": 1213.0,
+     "input_tokens": 1166,
+     "output_tokens": 18,
+     "scores": {
+      "match": {
+       "value": "C",
+       "explanation": "UNITEDemocrats PAC"
+      }
+     },
+     "diff": null,
+     "checks": []
+    },
+    {
+     "id": "test-34",
+     "output": "<think>The committee name: \"Trisha 4 Colorado\".</think>Trisha 4 Colorado",
+     "passed": true,
+     "duration_ms": 901.0,
+     "input_tokens": 749,
+     "output_tokens": 18,
+     "scores": {
+      "match": {
+       "value": "C",
+       "explanation": "Trisha 4 Colorado"
+      }
+     },
+     "diff": null,
+     "checks": []
+    },
+    {
+     "id": "test-35",
+     "output": "<think>The committee name: \"UPRIGHT PAC\" — just the name, no address or treasurer.\n\nWait, \"PAID FOR BY UPRIGHT PAC\" — name of committee is \"UPRIGHT PAC\". The address is separate (138 Conant St...). So respond \"UPRIGHT PAC\".</think>UPRIGHT PAC",
+     "passed": true,
+     "duration_ms": 1753.0,
+     "input_tokens": 1219,
+     "output_tokens": 66,
+     "scores": {
+      "match": {
+       "value": "C",
+       "explanation": "UPRIGHT PAC"
+      }
+     },
+     "diff": null,
+     "checks": []
+    },
+    {
+     "id": "test-36",
+     "output": "<think>The committee name is \"Steve Daines for Montana\".</think>Steve Daines for Montana",
+     "passed": true,
+     "duration_ms": 902.0,
+     "input_tokens": 605,
+     "output_tokens": 18,
+     "scores": {
+      "match": {
+       "value": "C",
+       "explanation": "Steve Daines for Montana"
+      }
+     },
+     "diff": null,
+     "checks": []
+    },
+    {
+     "id": "test-37",
+     "output": "<think>The committee name is \"Team Kennedy\" — but the question asks for the name of the committee in the disclaimer beginning with \"Paid for by\" but not including \"Paid for by\". So answer: TEAM KENNEDY.\n\nShould I include the full name \"TEAM KENNEDY -\" ? The disclaimer: \"PAID FOR BY TEAM KENNEDY -=-=-Team Kennedy - CA 90049\". So committee name is \"Team Kennedy\".</think>Team Kennedy",
+     "passed": true,
+     "duration_ms": 1702.0,
+     "input_tokens": 619,
+     "output_tokens": 101,
+     "scores": {
+      "match": {
+       "value": "C",
+       "explanation": "Team Kennedy"
+      }
+     },
+     "diff": null,
+     "checks": []
+    },
+    {
+     "id": "test-38",
+     "output": "<think>The disclaimer: \"Paid for by the Democratic Legislative Campaign Committee, dlcc.org.\" Committee name: Democratic Legislative Campaign Committee.</think>Democratic Legislative Campaign Committee",
+     "passed": true,
+     "duration_ms": 1055.0,
+     "input_tokens": 884,
+     "output_tokens": 31,
+     "scores": {
+      "match": {
+       "value": "C",
+       "explanation": "Democratic Legislative Campaign Committee"
+      }
+     },
+     "diff": null,
+     "checks": []
+    },
+    {
+     "id": "test-39",
+     "output": "<think>The committee is \"Magaziner for Congress\".</think>Magaziner for Congress",
+     "passed": true,
+     "duration_ms": 1270.0,
+     "input_tokens": 1710,
+     "output_tokens": 17,
+     "scores": {
+      "match": {
+       "value": "C",
+       "explanation": "Magaziner for Congress"
+      }
+     },
+     "diff": null,
+     "checks": []
+    },
+    {
+     "id": "test-40",
+     "output": "<think>The disclaimer: \"Paid for by the NRSC.\" So the committee name is \"NRSC\" (National Republican Senatorial Committee). Return just the committee name without address or treasurer.\n\nAnswer: NRSC</think>NRSC",
+     "passed": true,
+     "duration_ms": 1160.0,
+     "input_tokens": 558,
+     "output_tokens": 46,
+     "scores": {
+      "match": {
+       "value": "C",
+       "explanation": "NRSC"
+      }
+     },
+     "diff": null,
+     "checks": []
+    },
+    {
+     "id": "test-41",
+     "output": "<think>The disclaimer says \"Paid for by the NRSC.\" So committee name = NRSC. But also \"Not authorized by any candidate or candidate's committee.\" The answer: NRSC. Perhaps \"National Republican Senatorial Committee\" — but the email says NRSC. Return the name as in the disclaimer: NRSC.</think>NRSC",
+     "passed": true,
+     "duration_ms": 1541.0,
+     "input_tokens": 866,
+     "output_tokens": 68,
+     "scores": {
+      "match": {
+       "value": "C",
+       "explanation": "NRSC"
+      }
+     },
+     "diff": null,
+     "checks": []
+    },
+    {
+     "id": "test-42",
+     "output": "<think>The disclaimer says \"PAID FOR BY ALEXANDRIA OCASIO-CORTEZ FOR CONGRESS\". The committee name is \"Alexandria Ocasio-Cortez for Congress\". Don't include address or treasurer.</think>Alexandria Ocasio-Cortez for Congress",
+     "passed": true,
+     "duration_ms": 1241.0,
+     "input_tokens": 862,
+     "output_tokens": 59,
+     "scores": {
+      "match": {
+       "value": "C",
+       "explanation": "Alexandria Ocasio-Cortez for Congress"
+      }
+     },
+     "diff": null,
+     "checks": []
+    },
+    {
+     "id": "test-43",
+     "output": "<think>The committee name: \"Trisha 4 Colorado\"</think>Trisha 4 Colorado",
+     "passed": true,
+     "duration_ms": 909.0,
+     "input_tokens": 833,
+     "output_tokens": 18,
+     "scores": {
+      "match": {
+       "value": "C",
+       "explanation": "Trisha 4 Colorado"
+      }
+     },
+     "diff": null,
+     "checks": []
+    },
+    {
+     "id": "test-44",
+     "output": "<think>The committee name: \"Cooke for Congress\" — just return the name, not address or treasurer.\n\nBut the disclaimer begins \"Paid for by Cooke for Congress Cooke for Congress PO Box 1846...\" The committee name is \"Cooke for Congress\".</think>Cooke for Congress",
+     "passed": true,
+     "duration_ms": 1497.0,
+     "input_tokens": 996,
+     "output_tokens": 60,
+     "scores": {
+      "match": {
+       "value": "C",
+       "explanation": "Cooke for Congress"
+      }
+     },
+     "diff": null,
+     "checks": []
+    },
+    {
+     "id": "test-45",
+     "output": "<think>The disclaimer says \"Paid for by Rosen for Nevada\". The committee name is \"Rosen for Nevada\".</think>Rosen for Nevada",
+     "passed": true,
+     "duration_ms": 1161.0,
+     "input_tokens": 757,
+     "output_tokens": 27,
+     "scores": {
+      "match": {
+       "value": "C",
+       "explanation": "Rosen for Nevada"
+      }
+     },
+     "diff": null,
+     "checks": []
+    },
+    {
+     "id": "test-46",
+     "output": "<think>The committee name: FRIENDS OF SHERROD BROWN.</think>FRIENDS OF SHERROD BROWN",
+     "passed": true,
+     "duration_ms": 1246.0,
+     "input_tokens": 1151,
+     "output_tokens": 26,
+     "scores": {
+      "match": {
+       "value": "C",
+       "explanation": "FRIENDS OF SHERROD BROWN"
+      }
+     },
+     "diff": null,
+     "checks": []
+    },
+    {
+     "id": "test-47",
+     "output": "<think>The committee is NRSC — National Republican Senatorial Committee. Name without \"Paid for by\", no address, no treasurer.\n\nAnswer: NRSC (National Republican Senatorial Committee)? Should just be the name as given. I'll say \"NRSC\".\n\nProbably best to give the name as it appears: \"NRSC\" — perhaps expanded. I'll give \"NRSC\".</think>NRSC",
+     "passed": true,
+     "duration_ms": 1482.0,
+     "input_tokens": 312,
+     "output_tokens": 82,
+     "scores": {
+      "match": {
+       "value": "C",
+       "explanation": "NRSC"
+      }
+     },
+     "diff": null,
+     "checks": []
+    },
+    {
+     "id": "test-48",
+     "output": "<think>The committee is \"Eric Sorensen for Illinois\".</think>Eric Sorensen for Illinois",
+     "passed": true,
+     "duration_ms": 1556.0,
+     "input_tokens": 2088,
+     "output_tokens": 21,
+     "scores": {
+      "match": {
+       "value": "C",
+       "explanation": "Eric Sorensen for Illinois"
+      }
+     },
+     "diff": null,
+     "checks": []
+    },
+    {
+     "id": "test-49",
+     "output": "<think>The committee name: \"Tina Smith for Minnesota\".</think>Tina Smith for Minnesota",
+     "passed": true,
+     "duration_ms": 1225.0,
+     "input_tokens": 1347,
+     "output_tokens": 18,
+     "scores": {
+      "match": {
+       "value": "C",
+       "explanation": "Tina Smith for Minnesota"
+      }
+     },
+     "diff": null,
+     "checks": []
+    },
+    {
+     "id": "test-50",
+     "output": "<think>The disclaimer: \"Paid for by the Democratic Legislative Campaign Committee, dlcc.org.\" So the committee name without \"Paid for by\", address, or treasurer name: \"the Democratic Legislative Campaign Committee\".</think>the Democratic Legislative Campaign Committee",
+     "passed": true,
+     "duration_ms": 1281.0,
+     "input_tokens": 880,
+     "output_tokens": 47,
+     "scores": {
+      "match": {
+       "value": "C",
+       "explanation": "the Democratic Legislative Campaign Committee"
+      }
+     },
+     "diff": null,
+     "checks": []
+    },
+    {
+     "id": "test-51",
+     "output": "<think>The committee name: Blackburn Tennessee Victory Fund.</think>Blackburn Tennessee Victory Fund",
+     "passed": true,
+     "duration_ms": 1094.0,
+     "input_tokens": 1225,
+     "output_tokens": 16,
+     "scores": {
+      "match": {
+       "value": "C",
+       "explanation": "Blackburn Tennessee Victory Fund"
+      }
+     },
+     "diff": null,
+     "checks": []
+    },
+    {
+     "id": "test-52",
+     "output": "<think>The committee name is \"Hovde for Wisconsin\".</think>Hovde for Wisconsin",
+     "passed": true,
+     "duration_ms": 770.0,
+     "input_tokens": 459,
+     "output_tokens": 18,
+     "scores": {
+      "match": {
+       "value": "C",
+       "explanation": "Hovde for Wisconsin"
+      }
+     },
+     "diff": null,
+     "checks": []
+    },
+    {
+     "id": "test-53",
+     "output": "<think>The disclaimer says \"Paid for by Troy Downing for Congress\". Return committee name only.</think>Troy Downing for Congress",
+     "passed": true,
+     "duration_ms": 1573.0,
+     "input_tokens": 1988,
+     "output_tokens": 24,
+     "scores": {
+      "match": {
+       "value": "C",
+       "explanation": "Troy Downing for Congress"
+      }
+     },
+     "diff": null,
+     "checks": []
+    },
+    {
+     "id": "test-54",
+     "output": "<think>The email says \"Paid for by Mike Johnson for Louisiana\". So the committee name is \"Mike Johnson for Louisiana\".</think>Mike Johnson for Louisiana",
+     "passed": true,
+     "duration_ms": 789.0,
+     "input_tokens": 304,
+     "output_tokens": 29,
+     "scores": {
+      "match": {
+       "value": "C",
+       "explanation": "Mike Johnson for Louisiana"
+      }
+     },
+     "diff": null,
+     "checks": []
+    },
+    {
+     "id": "test-55",
+     "output": "<think>The committee name: TURNING POINT ACTION (TPACTION.COM) — but should I include the \"(TPACTION.COM)\"? The instruction: name of the committee in the disclaimer that begins with \"Paid for by\" but does not include \"Paid for by\", the committee address or treasurer name. The committee name is \"Turning Point Action\". I'd answer \"Turning Point Action\".\n\nProbably answer just \"Turning Point Action\".</think>Turning Point Action",
+     "passed": true,
+     "duration_ms": 1772.0,
+     "input_tokens": 945,
+     "output_tokens": 90,
+     "scores": {
+      "match": {
+       "value": "C",
+       "explanation": "Turning Point Action"
+      }
+     },
+     "diff": null,
+     "checks": []
+    },
+    {
+     "id": "test-56",
+     "output": "<think>The committee name is \"Bernie Moreno for Senate\".</think>Bernie Moreno for Senate",
+     "passed": true,
+     "duration_ms": 598.0,
+     "input_tokens": 224,
+     "output_tokens": 18,
+     "scores": {
+      "match": {
+       "value": "C",
+       "explanation": "Bernie Moreno for Senate"
+      }
+     },
+     "diff": null,
+     "checks": []
+    },
+    {
+     "id": "test-57",
+     "output": "<think>The disclaimer: \"Paid for by Susan Wild for Congress\" — committee name: \"Susan Wild for Congress\" (the disclaimer line shows \"SusanWild for Congress\" concatenated). Address follows. So answer: Susan Wild for Congress.\n\nNote the body has \"Paid for by SusanWild for Congress\" — no space due to formatting. The committee name is \"Susan Wild for Congress\".</think>Susan Wild for Congress",
+     "passed": true,
+     "duration_ms": 1985.0,
+     "input_tokens": 1305,
+     "output_tokens": 83,
+     "scores": {
+      "match": {
+       "value": "C",
+       "explanation": "Susan Wild for Congress"
+      }
+     },
+     "diff": null,
+     "checks": []
+    },
+    {
+     "id": "test-58",
+     "output": "<think>The committee name: \"Bob Casey for Senate Inc.\"</think>BOB CASEY FOR SENATE INC.",
+     "passed": true,
+     "duration_ms": 986.0,
+     "input_tokens": 880,
+     "output_tokens": 22,
+     "scores": {
+      "match": {
+       "value": "C",
+       "explanation": "BOB CASEY FOR SENATE INC."
+      }
+     },
+     "diff": null,
+     "checks": []
+    },
+    {
+     "id": "test-59",
+     "output": "<think>The committee is \"TIM SCOTT FOR AMERICA\" — but need the name without \"Paid for by\", address, treasurer. The disclaimer: \"PAID FOR BY TIM SCOTT FOR AMERICA\". So answer: TIM SCOTT FOR AMERICA.\n\nHmm, but should it be title case? Just output the name.</think>TIM SCOTT FOR AMERICA",
+     "passed": true,
+     "duration_ms": 1425.0,
+     "input_tokens": 456,
+     "output_tokens": 74,
+     "scores": {
+      "match": {
+       "value": "C",
+       "explanation": "TIM SCOTT FOR AMERICA"
+      }
+     },
+     "diff": null,
+     "checks": []
+    },
+    {
+     "id": "test-60",
+     "output": "<think>The committee name: \"Emily Randall for Congress\"</think>Emily Randall for Congress",
+     "passed": true,
+     "duration_ms": 1000.0,
+     "input_tokens": 822,
+     "output_tokens": 16,
+     "scores": {
+      "match": {
+       "value": "C",
+       "explanation": "Emily Randall for Congress"
+      }
+     },
+     "diff": null,
+     "checks": []
+    },
+    {
+     "id": "test-61",
+     "output": "<think>The committee name: \"the Collective PAC\" — response should be the committee name in the disclaimer that begins with \"Paid for by\" but not including \"Paid for by\". So answer: \"the Collective PAC\" or \"The Collective PAC\".</think>the Collective PAC",
+     "passed": true,
+     "duration_ms": 1365.0,
+     "input_tokens": 983,
+     "output_tokens": 54,
+     "scores": {
+      "match": {
+       "value": "C",
+       "explanation": "the Collective PAC"
+      }
+     },
+     "diff": null,
+     "checks": []
+    },
+    {
+     "id": "test-62",
+     "output": "Bernie Moreno for Senate",
+     "passed": true,
+     "duration_ms": 493.0,
+     "input_tokens": 224,
+     "output_tokens": 12,
+     "scores": {
+      "match": {
+       "value": "C",
+       "explanation": "Bernie Moreno for Senate"
+      }
+     },
+     "diff": null,
+     "checks": []
+    },
+    {
+     "id": "test-63",
+     "output": "<think>The disclaimer: \"Paid for by Trump National Committee JFC Inc., a joint fundraising committee composed of and authorized by Donald J. Trump for President 2024, Inc. and the Republican National Committee.\"\n\nThe committee name — likely \"Trump National Committee JFC Inc.\" Should I include the full description? The question asks for the name of the committee. I'd return \"Trump National Committee JFC Inc.\"</think>Trump National Committee JFC Inc.",
+     "passed": true,
+     "duration_ms": 1854.0,
+     "input_tokens": 1023,
+     "output_tokens": 94,
+     "scores": {
+      "match": {
+       "value": "C",
+       "explanation": "Trump National Committee JFC Inc."
+      }
+     },
+     "diff": null,
+     "checks": []
+    },
+    {
+     "id": "test-64",
+     "output": "<think>The committee name: \"Ted Cruz for Senate\"</think>Ted Cruz for Senate",
+     "passed": true,
+     "duration_ms": 748.0,
+     "input_tokens": 483,
+     "output_tokens": 16,
+     "scores": {
+      "match": {
+       "value": "C",
+       "explanation": "Ted Cruz for Senate"
+      }
+     },
+     "diff": null,
+     "checks": []
+    },
+    {
+     "id": "test-65",
+     "output": "<think>The disclaimer says \"PAID FOR AND AUTHORIZED BY SCHIFF FOR SENATE\". The committee name is \"Schiff for Senate\".\n\nBut the instruction says \"begins with Paid for by\" — the disclaimer here is \"PAID FOR AND AUTHORIZED BY SCHIFF FOR SENATE\". Hmm. The task likely wants \"Schiff for Senate\". I'll answer that.</think>Schiff for Senate",
+     "passed": true,
+     "duration_ms": 2377.0,
+     "input_tokens": 2675,
+     "output_tokens": 82,
+     "scores": {
+      "match": {
+       "value": "C",
+       "explanation": "Schiff for Senate"
+      }
+     },
+     "diff": null,
+     "checks": []
+    },
+    {
+     "id": "test-66",
+     "output": "<think>The committee name: \"EMILYS LIST\" — the disclaimer begins with \"PAID FOR BY EMILYSLIST WWW.EMILYSLIST.ORG AND NOT AUTHORIZED BY ANY CANDIDATE OR CANDIDATE'S COMMITTEE.\" So committee name is \"EMILYS LIST\" or \"EMILYs List\".</think>EMILYs List",
+     "passed": true,
+     "duration_ms": 1528.0,
+     "input_tokens": 919,
+     "output_tokens": 76,
+     "scores": {
+      "match": {
+       "value": "C",
+       "explanation": "EMILYs List"
+      }
+     },
+     "diff": null,
+     "checks": []
+    },
+    {
+     "id": "test-67",
+     "output": "<think>The committee name: \"Dr. Kim Schrier for Congress\"</think>Dr. Kim Schrier for Congress",
+     "passed": true,
+     "duration_ms": 1038.0,
+     "input_tokens": 905,
+     "output_tokens": 22,
+     "scores": {
+      "match": {
+       "value": "C",
+       "explanation": "Dr. Kim Schrier for Congress"
+      }
+     },
+     "diff": null,
+     "checks": []
+    },
+    {
+     "id": "test-68",
+     "output": "<think>The committee is \"Gillibrand for Senate\".</think>Gillibrand for Senate",
+     "passed": true,
+     "duration_ms": 1051.0,
+     "input_tokens": 988,
+     "output_tokens": 19,
+     "scores": {
+      "match": {
+       "value": "C",
+       "explanation": "Gillibrand for Senate"
+      }
+     },
+     "diff": null,
+     "checks": []
+    },
+    {
+     "id": "test-69",
+     "output": "<think>The disclaimer: \"Paid for by Debbie for Florida.\" The committee name is \"Debbie for Florida\".</think>Debbie for Florida",
+     "passed": true,
+     "duration_ms": 1141.0,
+     "input_tokens": 1036,
+     "output_tokens": 27,
+     "scores": {
+      "match": {
+       "value": "C",
+       "explanation": "Debbie for Florida"
+      }
+     },
+     "diff": null,
+     "checks": []
+    },
+    {
+     "id": "test-70",
+     "output": "<think>The committee name is \"Adam for Colorado\".</think>Adam for Colorado",
+     "passed": true,
+     "duration_ms": 1401.0,
+     "input_tokens": 1809,
+     "output_tokens": 14,
+     "scores": {
+      "match": {
+       "value": "C",
+       "explanation": "Adam for Colorado"
+      }
+     },
+     "diff": null,
+     "checks": []
+    },
+    {
+     "id": "test-71",
+     "output": "<think>The committee name: \"the Nevada State Democratic Party\" — but exclude \"Paid for by\", address, treasurer name. So answer: \"Nevada State Democratic Party\" or \"the Nevada State Democratic Party\".</think>the Nevada State Democratic Party",
+     "passed": true,
+     "duration_ms": 1305.0,
+     "input_tokens": 844,
+     "output_tokens": 50,
+     "scores": {
+      "match": {
+       "value": "C",
+       "explanation": "the Nevada State Democratic Party"
+      }
+     },
+     "diff": null,
+     "checks": []
+    },
+    {
+     "id": "test-72",
+     "output": "<think>The committee name: \"Gloria for Tennessee\".</think>Gloria for Tennessee",
+     "passed": true,
+     "duration_ms": 1087.0,
+     "input_tokens": 1238,
+     "output_tokens": 18,
+     "scores": {
+      "match": {
+       "value": "C",
+       "explanation": "Gloria for Tennessee"
+      }
+     },
+     "diff": null,
+     "checks": []
+    },
+    {
+     "id": "test-73",
+     "output": "<think>The disclaimer: \"PAID FOR BY TURNING POINT ACTION (TPACTION.COM) AND NOT AUTHORIZED BY ANY CANDIDATE OR CANDIDATE'S COMMITTEE\". The committee name is \"Turning Point Action\".</think>Turning Point Action",
+     "passed": true,
+     "duration_ms": 1455.0,
+     "input_tokens": 1509,
+     "output_tokens": 48,
+     "scores": {
+      "match": {
+       "value": "C",
+       "explanation": "Turning Point Action"
+      }
+     },
+     "diff": null,
+     "checks": []
+    },
+    {
+     "id": "test-74",
+     "output": "<think>The committee name: \"Jessica Morse for Congress\"</think>Jessica Morse for Congress",
+     "passed": true,
+     "duration_ms": 1486.0,
+     "input_tokens": 2211,
+     "output_tokens": 16,
+     "scores": {
+      "match": {
+       "value": "C",
+       "explanation": "Jessica Morse for Congress"
+      }
+     },
+     "diff": null,
+     "checks": []
+    },
+    {
+     "id": "test-75",
+     "output": "<think>The committee name: \"Ted Cruz forSenate\" — but likely should be normalized? The task says respond with the name of the committee in the disclaimer. Output exactly as given? Probably \"Ted Cruz forSenate\" or \"Ted Cruz for Senate\". I'd output \"Ted Cruz forSenate\" as it appears... Hmm, the answer likely expects the committee name. I'll output \"Ted Cruz forSenate\".\n\nActually, better to output clean \"Ted Cruz for Senate\"? The instruction says the name of the committee in the disclaimer. The disclaimer text is \"Ted Cruz forSenate\". I'll give that.</think>Ted Cruz forSenate",
+     "passed": true,
+     "duration_ms": 1744.0,
+     "input_tokens": 160,
+     "output_tokens": 128,
+     "scores": {
+      "match": {
+       "value": "C",
+       "explanation": "Ted Cruz forSenate"
+      }
+     },
+     "diff": null,
+     "checks": []
+    },
+    {
+     "id": "test-76",
+     "output": "<think>The committee name: \"Alsobrooks for Senate\"</think>Alsobrooks for Senate",
+     "passed": true,
+     "duration_ms": 1077.0,
+     "input_tokens": 1228,
+     "output_tokens": 20,
+     "scores": {
+      "match": {
+       "value": "C",
+       "explanation": "Alsobrooks for Senate"
+      }
+     },
+     "diff": null,
+     "checks": []
+    },
+    {
+     "id": "test-77",
+     "output": "<think>The committee is \"Kaine forVirginia\" — likely \"Kaine for Virginia\". The disclaimer says \"Paid for by Kaine forVirginia Kaine for Virginia P.O. Box 239...\". So answer: Kaine for Virginia.\n\nNote: The instruction says return the name of the committee in the disclaimer, excluding address and treasurer name. So \"Kaine for Virginia\".\n\nHmm, but wait — is this a trick? The committee in the disclaimer is \"Kaine for Virginia\". Yes.\n\nBut also there might be a consideration: Kamala Harris's campaign — but the disclaimer only mentions Kaine for Virginia.</think>Kaine for Virginia",
+     "passed": true,
+     "duration_ms": 2364.0,
+     "input_tokens": 1252,
+     "output_tokens": 135,
+     "scores": {
+      "match": {
+       "value": "C",
+       "explanation": "Kaine for Virginia"
+      }
+     },
+     "diff": null,
+     "checks": []
+    },
+    {
+     "id": "test-78",
+     "output": "<think>The disclaimer: \"Paid for by the Democratic Legislative Campaign Committee, dlcc.org. Not authorized by any candidate or candidate's committee.\"\n\nThe committee name: \"the Democratic Legislative Campaign Committee\" — exclude \"Paid for by\", the address, treasurer name. So answer: \"Democratic Legislative Campaign Committee\" — should I include \"the\"? The committee name begins... I'd say \"Democratic Legislative Campaign Committee\".</think>Democratic Legislative Campaign Committee",
+     "passed": true,
+     "duration_ms": 1588.0,
+     "input_tokens": 849,
+     "output_tokens": 88,
+     "scores": {
+      "match": {
+       "value": "C",
+       "explanation": "Democratic Legislative Campaign Committee"
+      }
+     },
+     "diff": null,
+     "checks": []
+    },
+    {
+     "id": "test-79",
+     "output": "<think>The committee in the disclaimer beginning with \"Paid for by\" but not including \"Paid for by\" — the committee name: NRCC. The address or treasurer name should be excluded. So answer: NRCC (or National Republican Congressional Committee).\n\nThe disclaimer says \"Paid for by the NRCC and not authorized by any candidate or candidate's committee.\" The committee name is NRCC. The address part is \"NRCC 320 First St SE Washington, DC 20003\" — exclude address. So answer \"NRCC\".\n\nHmm, but which? The name could be \"National Republican Congressional Committee\" mentioned later. But the disclaimer's committee name is NRCC. I'll answer NRCC.</think>NRCC",
+     "passed": true,
+     "duration_ms": 2260.0,
+     "input_tokens": 627,
+     "output_tokens": 151,
+     "scores": {
+      "match": {
+       "value": "C",
+       "explanation": "NRCC"
+      }
+     },
+     "diff": null,
+     "checks": []
+    },
+    {
+     "id": "test-80",
+     "output": "<think>The committee name: \"Michael B. Moore for South Carolina\"</think>Michael B. Moore for South Carolina",
+     "passed": true,
+     "duration_ms": 1800.0,
+     "input_tokens": 2513,
+     "output_tokens": 22,
+     "scores": {
+      "match": {
+       "value": "C",
+       "explanation": "Michael B. Moore for South Carolina"
+      }
+     },
+     "diff": null,
+     "checks": []
+    },
+    {
+     "id": "test-81",
+     "output": "<think>The committee name: \"Hung Cao for Virginia\"</think>Hung Cao for Virginia",
+     "passed": true,
+     "duration_ms": 674.0,
+     "input_tokens": 445,
+     "output_tokens": 16,
+     "scores": {
+      "match": {
+       "value": "C",
+       "explanation": "Hung Cao for Virginia"
+      }
+     },
+     "diff": null,
+     "checks": []
+    },
+    {
+     "id": "test-82",
+     "output": "<think>The disclaimer: \"PAID FOR BY BOB CASEY FOR SENATE INC.\" Answer: BOB CASEY FOR SENATE INC.</think>BOB CASEY FOR SENATE INC.",
+     "passed": true,
+     "duration_ms": 1332.0,
+     "input_tokens": 1535,
+     "output_tokens": 39,
+     "scores": {
+      "match": {
+       "value": "C",
+       "explanation": "BOB CASEY FOR SENATE INC."
+      }
+     },
+     "diff": null,
+     "checks": []
+    },
+    {
+     "id": "test-83",
+     "output": "<think>The disclaimer says \"Paid for by Nancy Pelosi for Congress\". So answer: Nancy Pelosi for Congress.</think>Nancy Pelosi for Congress",
+     "passed": true,
+     "duration_ms": 1317.0,
+     "input_tokens": 1447,
+     "output_tokens": 27,
+     "scores": {
+      "match": {
+       "value": "C",
+       "explanation": "Nancy Pelosi for Congress"
+      }
+     },
+     "diff": null,
+     "checks": []
+    },
+    {
+     "id": "test-84",
+     "output": "<think>The committee name: Missourians for Constitutional Freedom.</think>Missourians for Constitutional Freedom",
+     "passed": true,
+     "duration_ms": 1164.0,
+     "input_tokens": 1209,
+     "output_tokens": 19,
+     "scores": {
+      "match": {
+       "value": "C",
+       "explanation": "Missourians for Constitutional Freedom"
+      }
+     },
+     "diff": null,
+     "checks": []
+    },
+    {
+     "id": "test-85",
+     "output": "<think>The committee name: \"Friends of Dick Durbin\"</think>Friends of Dick Durbin",
+     "passed": true,
+     "duration_ms": 1086.0,
+     "input_tokens": 1129,
+     "output_tokens": 18,
+     "scores": {
+      "match": {
+       "value": "C",
+       "explanation": "Friends of Dick Durbin"
+      }
+     },
+     "diff": null,
+     "checks": []
+    },
+    {
+     "id": "test-86",
+     "output": "<think>The committee name is \"Kean for Congress Inc\" — but wait, \"does not include Paid for by, the committee address or the treasurer name\" — just the committee name.</think>Kean for Congress Inc",
+     "passed": true,
+     "duration_ms": 986.0,
+     "input_tokens": 458,
+     "output_tokens": 44,
+     "scores": {
+      "match": {
+       "value": "C",
+       "explanation": "Kean for Congress Inc"
+      }
+     },
+     "diff": null,
+     "checks": []
+    },
+    {
+     "id": "test-87",
+     "output": "<think>The committee name: \"STEVE GARVEY FOR U.S. SENATE\" — exclude \"Paid for by\", address, treasurer name. So answer: Steve Garvey For U.S. Senate.\n\nBut should I strip the address? The committee name is \"Steve Garvey For U.S. Senate\". The address is PO Box... So just the name.</think>Steve Garvey For U.S. Senate",
+     "passed": true,
+     "duration_ms": 1459.0,
+     "input_tokens": 580,
+     "output_tokens": 84,
+     "scores": {
+      "match": {
+       "value": "C",
+       "explanation": "Steve Garvey For U.S. Senate"
+      }
+     },
+     "diff": null,
+     "checks": []
+    },
+    {
+     "id": "test-88",
+     "output": "<think>The committee is \"NRSC\". The disclaimer: \"Paid for by the NRSC.\" So the committee name without \"Paid for by\" is \"the NRSC\" or \"NRSC\". Probably \"NRSC\".</think>NRSC",
+     "passed": true,
+     "duration_ms": 1095.0,
+     "input_tokens": 633,
+     "output_tokens": 48,
+     "scores": {
+      "match": {
+       "value": "C",
+       "explanation": "NRSC"
+      }
+     },
+     "diff": null,
+     "checks": []
+    },
+    {
+     "id": "test-89",
+     "output": "<think>The committee name without \"Paid for by\": \"THE INDIANA REPUBLICAN STATE COMMITTEE\" — should I keep \"THE\"? The disclaimer begins with \"Paid for by The Indiana Republican State Committee\". Excluding \"Paid for by\" gives \"The Indiana Republican State Committee\".\n\nReturn the name only.</think>THE INDIANA REPUBLICAN STATE COMMITTEE",
+     "passed": true,
+     "duration_ms": 1353.0,
+     "input_tokens": 474,
+     "output_tokens": 75,
+     "scores": {
+      "match": {
+       "value": "C",
+       "explanation": "THE INDIANA REPUBLICAN STATE COMMITTEE"
+      }
+     },
+     "diff": null,
+     "checks": []
+    },
+    {
+     "id": "test-90",
+     "output": "<think>The disclaimer: \"Paid for by theOhio Democratic Party and not authorized by any candidate or candidate'scommittee.\"\n\nSo the committee name is \"Ohio Democratic Party\" (excluding \"Paid for by\", address, treasurer).</think>Ohio Democratic Party",
+     "passed": true,
+     "duration_ms": 1333.0,
+     "input_tokens": 996,
+     "output_tokens": 49,
+     "scores": {
+      "match": {
+       "value": "C",
+       "explanation": "Ohio Democratic Party"
+      }
+     },
+     "diff": null,
+     "checks": []
+    },
+    {
+     "id": "test-91",
+     "output": "<think>The committee name: \"Ted Cruz for Senate\". Address: 815 A Brazos, PMB 550, Austin, TX 78701. Exclude address and treasurer name. So answer: Ted Cruz for Senate.</think>Ted Cruz for Senate",
+     "passed": true,
+     "duration_ms": 932.0,
+     "input_tokens": 200,
+     "output_tokens": 57,
+     "scores": {
+      "match": {
+       "value": "C",
+       "explanation": "Ted Cruz for Senate"
+      }
+     },
+     "diff": null,
+     "checks": []
+    },
+    {
+     "id": "test-92",
+     "output": "<think>The committee name is \"Jared Moskowitz For Congress\".</think>Jared Moskowitz For Congress",
+     "passed": true,
+     "duration_ms": 1154.0,
+     "input_tokens": 1198,
+     "output_tokens": 20,
+     "scores": {
+      "match": {
+       "value": "C",
+       "explanation": "Jared Moskowitz For Congress"
+      }
+     },
+     "diff": null,
+     "checks": []
+    },
+    {
+     "id": "test-93",
+     "output": "<think>The disclaimer says \"PAID FOR BY FRIENDS OF SHERROD BROWN\". Return just the committee name.</think>FRIENDS OF SHERROD BROWN",
+     "passed": true,
+     "duration_ms": 1116.0,
+     "input_tokens": 826,
+     "output_tokens": 36,
+     "scores": {
+      "match": {
+       "value": "C",
+       "explanation": "FRIENDS OF SHERROD BROWN"
+      }
+     },
+     "diff": null,
+     "checks": []
+    },
+    {
+     "id": "test-94",
+     "output": "<think>The disclaimer says \"Paid for by Defeat Boebert PAC\". The committee name is \"Defeat Boebert PAC\".</think>Defeat Boebert PAC",
+     "passed": true,
+     "duration_ms": 949.0,
+     "input_tokens": 552,
+     "output_tokens": 34,
+     "scores": {
+      "match": {
+       "value": "C",
+       "explanation": "Defeat Boebert PAC"
+      }
+     },
+     "diff": null,
+     "checks": []
+    },
+    {
+     "id": "test-95",
+     "output": "<think>The committee name: \"Mark Takano ForCongress\" — need to respond with name of committee without \"Paid for by\", address, or treasurer name. Should I preserve the typo/formatting? Likely \"Mark Takano For Congress\". The text has \"Mark Takano ForCongress\" due to line-break. I'd output \"Mark Takano For Congress\".</think>Mark Takano For Congress",
+     "passed": true,
+     "duration_ms": 1717.0,
+     "input_tokens": 993,
+     "output_tokens": 79,
+     "scores": {
+      "match": {
+       "value": "C",
+       "explanation": "Mark Takano For Congress"
+      }
+     },
+     "diff": null,
+     "checks": []
+    },
+    {
+     "id": "test-96",
+     "output": "<think>The disclaimer: \"Paid for by John James for Michigan\". The name of committee without \"Paid for by\" — \"John James for Michigan\".</think>John James for Michigan",
+     "passed": true,
+     "duration_ms": 871.0,
+     "input_tokens": 393,
+     "output_tokens": 35,
+     "scores": {
+      "match": {
+       "value": "C",
+       "explanation": "John James for Michigan"
+      }
+     },
+     "diff": null,
+     "checks": []
+    },
+    {
+     "id": "test-97",
+     "output": "<think>The committee name: \"Friends of Sherrod Brown\" — but wait, the instruction says respond with name of committee in the disclaimer that begins with \"Paid for by\" but not including \"Paid for by\", address, or treasurer name. So answer: FRIENDS OF SHERROD BROWN.\n\nNote the \"Friends of Sherrod Brown 605 N. High Street...\" is part of the address section, not the disclaimer. The disclaimer: \"PAID FOR BY FRIENDS OF SHERROD BROWN\".\n\nAnswer: FRIENDS OF SHERROD BROWN.</think>FRIENDS OF SHERROD BROWN",
+     "passed": true,
+     "duration_ms": 1988.0,
+     "input_tokens": 777,
+     "output_tokens": 133,
+     "scores": {
+      "match": {
+       "value": "C",
+       "explanation": "FRIENDS OF SHERROD BROWN"
+      }
+     },
+     "diff": null,
+     "checks": []
+    },
+    {
+     "id": "test-98",
+     "output": "<think>The disclaimer: \"Paid for by Caraveo for Congress\" — committee name is \"Caraveo for Congress\".\n\nBut wait, need to exclude address and treasurer name. The committee is \"Caraveo for Congress\".\n\nAnswer: Caraveo for Congress.</think>Caraveo for Congress",
+     "passed": true,
+     "duration_ms": 1573.0,
+     "input_tokens": 1177,
+     "output_tokens": 62,
+     "scores": {
+      "match": {
+       "value": "C",
+       "explanation": "Caraveo for Congress"
+      }
+     },
+     "diff": null,
+     "checks": []
+    },
+    {
+     "id": "test-99",
+     "output": "<think>The committee name: \"Gillibrand for Senate\"</think>Gillibrand for Senate",
+     "passed": true,
+     "duration_ms": 1056.0,
+     "input_tokens": 1006,
+     "output_tokens": 20,
+     "scores": {
+      "match": {
+       "value": "C",
+       "explanation": "Gillibrand for Senate"
+      }
+     },
+     "diff": null,
+     "checks": []
+    },
+    {
+     "id": "test-100",
+     "output": "<think>The disclaimer says \"PAID FOR BY POWERED BY PEOPLE\". So the committee name is \"Powered By People\".</think>Powered By People",
+     "passed": true,
+     "duration_ms": 957.0,
+     "input_tokens": 859,
+     "output_tokens": 28,
      "scores": {
       "match": {
        "value": "C",
