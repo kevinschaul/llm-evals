@@ -104,7 +104,7 @@ def closures_thumbnail() -> Scorer:
 def street_closures() -> Task:
     return Task(
         dataset=MemoryDataset([Sample(input=PROMPT)]),
-        setup=copy_fixture(HERE / "fixture", fence_config=HERE / "fence.json"),
+        setup=copy_fixture(HERE / "fixture", sandbox_config=HERE / "sandbox.json"),
         solver=require_solver(),
         cleanup=cleanup_workdir(),
         scorer=[git_diff(), geojson_similarity(), closures_geojson(), closures_thumbnail(), blocked_requests()],

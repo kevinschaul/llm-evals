@@ -262,11 +262,12 @@ def _stream_text(wfile, text: str) -> None:
 def _pick_shell_tool(req: dict) -> str | None:
     """Pick the shell-equivalent from codex's advertised tools.
 
-    Codex advertises a tool literally named `shell` (lowercase).
+    Older codex advertises a tool named `shell` (argv list in `command`);
+    newer ones advertise `exec_command` (one shell string in `cmd`).
     """
     for t in req.get("tools", []) or []:
         name = t.get("name") or (t.get("function") or {}).get("name", "")
-        if name in {"shell", "local_shell"}:
+        if name in {"shell", "local_shell", "exec_command"}:
             return name
     return None
 
@@ -302,11 +303,16 @@ class _ResponsesHandler(BaseHTTPRequestHandler):
 
         if n == 1:
             shell_name = _pick_shell_tool(req) or "shell"
+            command = type(self).bash_command
+            if shell_name == "exec_command":
+                args_obj = {"cmd": command[-1]}
+            else:
+                args_obj = {"command": command, "workdir": "."}
             _stream_function_call(
                 self.wfile,
                 call_id="call_marker",
                 name=shell_name,
-                args_obj={"command": type(self).bash_command, "workdir": "."},
+                args_obj=args_obj,
             )
         else:
             _stream_text(self.wfile, "done")

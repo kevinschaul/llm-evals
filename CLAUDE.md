@@ -38,6 +38,8 @@ Each eval lives in `src/evals/[name]/` with:
 **Setup:**
 ```bash
 just install              # uv sync + npm install + pre-commit hooks
+podman machine start      # agentic evals run in containers; needed once per reboot
+just sandbox-build        # build the agent image (again after editing sandbox/)
 ```
 
 **Running Evaluations:**
@@ -78,36 +80,67 @@ directly).
 
 - **Setups** (prepare a `work_dir` and stash it in `state.store`):
   - `clone_git_repo(url, commit=None)` — clone+checkout a remote git repo
-  - `copy_fixture(src_dir)` — copy a local fixture directory and `git init` it
-- **Solvers** (agent harnesses, run inside `work_dir`, forward `--model`):
-  - `claude_code()` — runs the `claude` CLI with `stream-json` output. It
-    strips `ANTHROPIC_API_KEY` so the CLI uses the subscription login. **Fable 5
-    (`anthropic/claude-fable-5-1`) needs `AGENTIC_USE_API_KEY=1`** to bill the
-    API key instead: on the subscription it fails immediately with "You're out
-    of usage credits". Other Claude models work on the subscription. Example:
+  - `copy_fixture(src_dir, sandbox_config=None, skills=())` — copy a local
+    fixture directory and `git init` it. `sandbox_config` is the eval's own
+    domain allowlist file; `skills` are host skill directories to mount for the
+    agent (see `code-recreate-chart`)
+  - `serve_site(site_dir)` / `serve_site_archive(tar_path)` — empty work dir
+    plus a static site, with its URL substituted for `{url}` in the prompt
+- **Solvers** (agent harnesses, run in a container over `work_dir`, forward `--model`).
+  Each passes the container exactly one credential:
+  - `claude_code()` — runs the `claude` CLI with `stream-json` output. Uses
+    your subscription via `CLAUDE_CODE_OAUTH_TOKEN` (create one with
+    `claude setup-token`; the keychain login isn't visible in a container).
+    **Fable 5 (`anthropic/claude-fable-5-1`) needs `AGENTIC_USE_API_KEY=1`** to
+    bill `ANTHROPIC_API_KEY` instead: on the subscription it fails immediately
+    with "You're out of usage credits". Example:
     `AGENTIC_USE_API_KEY=1 uv run run_evals.py --eval code-atom-cumulative-downloads --model anthropic/claude-fable-5-1 --force`
-  - `codex()` — runs `codex exec --json`
+  - `codex()` — runs `codex exec --json` on your ChatGPT plan: a copy of
+    `~/.codex/auth.json` goes into the container and is copied back if codex
+    refreshed the token. `AGENTIC_USE_API_KEY=1` bills `OPENAI_API_KEY` instead.
   - `pi(base_url=None, provider="llama-swap")` — runs the `pi` CLI
     (https://github.com/badlogic/pi-mono) with `--mode json`. Pi has
     first-class OpenRouter support out of the box, so any
     `openrouter/<vendor>/<model>` from inspect's `--model` flag works.
     Set `base_url` (or `PI_BASE_URL`) to point at a local OpenAI-compatible
     server like llama-swap, llama-server, Ollama, vLLM, etc. — see below.
-- **Scorer:** `git_diff()` — returns the diff in the score `explanation`,
+- **Scorers:** `git_diff()` — returns the diff in the score `explanation`,
   which `extract_results.py` lifts into the sample's `diff` field in
   results.json and the dashboard renders in its diff viewer. Eval-specific
   scorers should set `metadata={"checks": {...}}` so check results stay
-  structured end to end.
-- **Sandbox:** The `claude_code`, `codex`, and `pi` solvers run their CLI
-  inside [fence](https://github.com/Use-Tusk/fence), configured by the
-  project's `fence.json` (extends the builtin `code` template). The sandbox has
-  its own network namespace, so host loopback ports must be listed in
-  `network.allowLocalOutboundPorts`: `1112` for a local llama-swap, and
-  `SITE_PORT` (`8765`) for `serve_site()`/`serve_site_archive()`. Because that
-  port is fixed, only one served-site eval can run at a time. A project
-  `fence.json` replaces (doesn't merge with) `~/.config/fence/fence.json`.
-- **Cleanup:** `cleanup_workdir()` — removes the temp work dir and any
-  per-solver temp dirs (e.g. the synthesized pi config dir).
+  structured end to end. `blocked_requests()` lists hosts the proxy denied.
+- **Sandbox:** agents run in podman containers built from `sandbox/Containerfile`
+  (`just sandbox-build`; needs `podman machine start`). A container sees the
+  work dir, the one credential its solver passes, and any `skills=[...]` the
+  eval's `copy_fixture()` names — not your home directory, shell environment,
+  or agent config (`~/.claude`, `~/.codex`, `~/.pi`).
+  - **Network:** each sample gets an internal network whose only exit is a
+    proxy container (`sandbox/proxy.py`) with a domain allowlist: the project's
+    `sandbox.json`, plus the eval's own file passed as
+    `copy_fixture(..., sandbox_config=...)` (its `allowedDomains` are added,
+    its `deniedDomains` always win), plus the solver's API host. Keep the base
+    list short; a host an agent can upload to is a way to leak things.
+  - **Served sites:** `serve_site()`/`serve_site_archive()` serve from the
+    proxy container, forwarded to `127.0.0.1:8765` inside the agent's
+    container. Nothing listens on the host.
+  - **Never trust the work dir from the host.** The agent controls it. Read
+    its files with `capture_files()`/`safe_path()` (they refuse symlinks that
+    leave the work dir), never write into it from a scorer, and run anything
+    that executes its contents — builds, even `git` — through
+    `run_sandboxed()`, which has the sample's network but no credentials.
+  - The pinned CLI versions are build args in the Containerfile. The podman VM
+    only shares the macOS temp dir (`/private/var/folders`), which is where
+    work dirs live. `AGENTIC_TIMEOUT` (seconds, default 3600) caps an agent run.
+  - `just sandbox-clean` removes containers/networks left by interrupted runs.
+  - A solver that needs another host calls `allow_hosts(state, ...)` before
+    its first container starts; the proxy's list is fixed once it is running.
+  - `CLAUDE_CODE_OAUTH_TOKEN` is exported in the login shell, so it is present
+    in a normal terminal but not inside a Claude Code session. To run a
+    `claude_code` eval from within one, go through `zsh -lic '...'`.
+  - Image builds balloon the VM's disk file on macOS; `just sandbox-build`
+    ends with an `fstrim` to hand the space back.
+- **Cleanup:** `cleanup_workdir()` — removes the sample's containers, network
+  and temp dirs.
 
 To add a new agentic eval, create `src/evals/<name>/eval.py`:
 
@@ -150,9 +183,10 @@ The `pi` solver derives pi's `provider/model-id` form from inspect's
 ### Local models via llama-swap (or any OpenAI-compatible server)
 
 Pass `base_url` to `pi()` and the solver synthesizes a throwaway
-`models.json` in a temp `pi-cfg-XXXX` dir, points pi at it via
-`PI_CODING_AGENT_DIR`, and forces the `--model` arg to
-`<provider>/<inspect-model-name>`. Nothing in `~/.pi/agent/` is touched.
+`models.json` in a temp `pi-cfg-XXXX` dir, mounts it as pi's config dir, and
+forces the `--model` arg to `<provider>/<inspect-model-name>`. The URL is
+rewritten so the container can reach it (loopback becomes the host gateway,
+LAN names become IPs) and that one host:port is allowed through the proxy.
 The synthesized config sets `compat.supportsDeveloperRole=false` and
 `compat.supportsReasoningEffort=false` because llama.cpp's HTTP server
 (the common llama-swap backend) doesn't recognize the OpenAI `developer`
@@ -199,6 +233,10 @@ optimized by Astro (markdown images) or copied by sync-evals (other links).
 
 ## Development Notes
 
+- `uv run pytest` runs the tests. Those marked `needs_sandbox` start real
+  containers, and the three `test_*_integration.py` files run each agent CLI
+  in a container against a fake API server; all of them skip or fail without
+  the podman machine running and the image built.
 - Use `uv run` for all Python commands to ensure proper virtual environment
 - inspect-ai caches generations (`cache=True` in solvers); re-runs of unchanged tests are free
 - Each eval is independent but follows consistent patterns for maintainability

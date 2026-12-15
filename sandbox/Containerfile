@@ -1,0 +1,43 @@
+FROM docker.io/library/node:22-bookworm-slim
+
+ARG CLAUDE_VERSION=2.1.347
+ARG CODEX_VERSION=0.147.0
+ARG PI_VERSION=0.86.1
+
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends \
+        ca-certificates curl git jq libatomic1 procps python3 python3-venv ripgrep socat unzip \
+    && rm -rf /var/lib/apt/lists/*
+
+COPY --from=ghcr.io/astral-sh/uv:latest /uv /uvx /usr/local/bin/
+
+RUN npm install -g \
+        @anthropic-ai/claude-code@${CLAUDE_VERSION} \
+        @openai/codex@${CODEX_VERSION} \
+        @earendil-works/pi-coding-agent@${PI_VERSION} \
+    && npm cache clean --force
+
+RUN uvx --from playwright playwright install-deps chromium \
+    && rm -rf /var/lib/apt/lists/* /root/.cache
+
+RUN usermod -l agent -d /home/agent -m node && groupmod -n agent node \
+    && mkdir /work && chown agent:agent /work
+
+COPY proxy.py entrypoint.sh /opt/sandbox/
+RUN chmod 755 /opt/sandbox/entrypoint.sh
+
+USER agent
+ENV HOME=/home/agent \
+    PATH=/home/agent/.local/bin:$PATH \
+    NODE_USE_ENV_PROXY=1 \
+    DISABLE_AUTOUPDATER=1 \
+    UV_PYTHON_PREFERENCE=only-managed
+
+RUN uv python install 3.13 \
+    && uv tool install shot-scraper \
+    && shot-scraper install \
+    && uv cache clean \
+    && mkdir -p ~/.claude/skills ~/.agents/skills ~/.codex ~/.pi/agent
+
+WORKDIR /work
+ENTRYPOINT ["/opt/sandbox/entrypoint.sh"]

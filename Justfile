@@ -22,6 +22,17 @@ dev:
 eval:
     uv run run_evals.py
 
+# Build the container image agentic evals run in (needs `podman machine start`)
+sandbox-build:
+    podman build -t llm-evals-agent -f sandbox/Containerfile sandbox
+    # Builds balloon the VM's disk file on macOS; hand the freed blocks back
+    -podman machine ssh sudo fstrim -a
+
+# Remove containers and networks left behind by interrupted agentic runs
+sandbox-clean:
+    -podman ps -aq --filter label=llm-evals | xargs podman rm -f
+    -podman network ls -q --filter label=llm-evals | xargs podman network rm -f
+
 # Extract eval results
 extract:
     uv run extract_results.py

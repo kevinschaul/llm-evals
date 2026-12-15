@@ -1,0 +1,19 @@
+{
+  "allowedDomains": [
+    "nominatim.openstreetmap.org",
+    "overpass-api.de",
+    "*.overpass-api.de",
+    "overpass.kumi.systems",
+    "overpass.private.coffee",
+    "overpass.osm.ch",
+    "overpass.osm.jp",
+    "api.openstreetmap.org"
+  ],
+  "deniedDomains": [
+    "github.com",
+    "*.github.com",
+    "*.githubusercontent.com",
+    "kschaul.com",
+    "*.kschaul.com"
+  ]
+}

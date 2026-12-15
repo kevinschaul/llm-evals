@@ -15,11 +15,13 @@ from agentic import (
     pi,
     require_solver,
     run_sandboxed,
+    safe_path,
 )
 
 __all__ = ["claude_code", "codex", "pi", "code_recreate_chart"]
 
 HERE = Path(__file__).parent
+SHOT_SCRAPER_SKILL = Path.home() / ".agents" / "skills" / "shot-scraper"
 
 PROMPT = """\
 `target.png` is a screenshot of a chart. `data.json` has the data behind it.
@@ -54,10 +56,9 @@ def chart_page() -> Scorer:
         work_dir = Path(state.store.get("work_dir"))
         if not (work_dir / "node_modules" / "vite").exists():
             await run_sandboxed(state, "npm", "install", timeout=300)
-        (work_dir / ".shoot.sh").write_text(SHOOT)
-        rc, out = await run_sandboxed(state, "bash", ".shoot.sh", timeout=180)
-        shot = work_dir / ".chart-shot.png"
-        if rc != 0 or not shot.exists():
+        rc, out = await run_sandboxed(state, "bash", "-c", SHOOT, timeout=180)
+        shot = safe_path(work_dir, ".chart-shot.png")
+        if rc != 0 or not shot:
             return Score(value=0, explanation="", metadata={"screenshot_output": out[-2000:]})
         png = base64.b64encode(shot.read_bytes()).decode()
         return Score(value=1, explanation=f"data:image/png;base64,{png}")
@@ -69,7 +70,7 @@ def chart_page() -> Scorer:
 def code_recreate_chart() -> Task:
     return Task(
         dataset=MemoryDataset([Sample(input=PROMPT)]),
-        setup=copy_fixture(HERE / "fixture"),
+        setup=copy_fixture(HERE / "fixture", skills=[SHOT_SCRAPER_SKILL]),
         solver=require_solver(),
         cleanup=cleanup_workdir(),
         scorer=[git_diff(), chart_page()],

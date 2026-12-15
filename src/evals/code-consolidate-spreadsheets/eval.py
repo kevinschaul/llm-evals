@@ -14,6 +14,7 @@ from agentic import (
     git_diff,
     pi,
     require_solver,
+    safe_path,
 )
 
 PROMPT = """\
@@ -34,8 +35,8 @@ EXPECTED_ROWS = 693
 
 
 def _consolidated_csv_rows(root: Path) -> int | None:
-    csv_path = root / "data" / "clean" / "consolidated.csv"
-    if not csv_path.exists():
+    csv_path = safe_path(root, "data/clean/consolidated.csv")
+    if not csv_path:
         return None
     with csv_path.open(newline="", errors="replace") as f:
         return sum(1 for _ in csv.reader(f)) - 1

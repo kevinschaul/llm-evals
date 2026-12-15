@@ -1,0 +1,10 @@
+{
+  "allowedDomains": [
+    "registry.npmjs.org",
+    "pypi.org",
+    "files.pythonhosted.org",
+    "cdn.playwright.dev",
+    "playwright.download.prss.microsoft.com"
+  ],
+  "deniedDomains": []
+}
